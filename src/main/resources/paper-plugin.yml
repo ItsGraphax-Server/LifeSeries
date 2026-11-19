@@ -1,0 +1,11 @@
+name: HiddenLife
+version: '${version}'
+
+main: de.itsgraphax.hiddenLife.HiddenLife
+bootstrapper: de.itsgraphax.hiddenLife.HiddenLifeBootstrap
+api-version: '26.3'
+load: STARTUP
+
+authors: [ ItsGraphax ]
+website: itsgraphax.de
+

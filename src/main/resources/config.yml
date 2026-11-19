@@ -1,0 +1,24 @@
+lives:
+  amount: 6
+  colors:
+    - "#404040"
+    - "#AA0000"
+    - "#FF5555"
+    - "#FFAA00"
+    - "#FFFF55"
+    - "#55FF55"
+    - "#00AA00"
+
+death:
+  keepInventory: true
+  banOnElimination: true
+
+features:
+  mobEggDropChance: 0.05
+  blockedSpawners:
+    - CREEPER
+    - ENDERMAN
+
+# Make the plugin force certain rules
+forceRules:
+  difficultyHard: true

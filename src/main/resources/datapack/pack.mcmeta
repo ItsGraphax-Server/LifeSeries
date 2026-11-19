@@ -1,0 +1,12 @@
+{
+    "pack": {
+        "description": [
+            {"color": "green", "text": "Hidden "},
+            {"color": "yellow", "text": "Life "},
+            {"color": "red", "text": "Datapack\n"},
+            {"color": "dark_gray", "text": "Developed with ❤ by ItsGraphax"}
+        ],
+        "min_format": 121,
+        "max_format": 121
+    }
+}
