@@ -31,18 +31,5 @@ public class HLData extends DataManager {
         if (running) Utils.onlineAudience().hideBossBar(PauseListener.bar);
         else Utils.onlineAudience().showBossBar(PauseListener.bar);
     }
-
-
-    private int session = data.getInt("session", 0);
-
-    public int getSessionId() {
-        return session;
-    }
-
-    public void setSessionId(int session) {
-        this.session = session;
-        data.set("session", session);
-        save();
-    }
 }
 
