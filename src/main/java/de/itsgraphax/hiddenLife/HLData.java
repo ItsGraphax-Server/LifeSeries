@@ -35,11 +35,11 @@ public class HLData extends DataManager {
 
     private int session = data.getInt("session", 0);
 
-    public int getSession() {
+    public int getSessionId() {
         return session;
     }
 
-    public void setSession(int session) {
+    public void setSessionId(int session) {
         this.session = session;
         data.set("session", session);
         save();

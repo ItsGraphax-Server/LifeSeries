@@ -1,6 +1,7 @@
 package de.itsgraphax.hiddenLife;
 
 import de.itsgraphax.grphxLib.shorthands.OnEnable;
+import de.itsgraphax.grphxLib.utils.RichText;
 import de.itsgraphax.hiddenLife.commands.DebugBrigadier;
 import de.itsgraphax.hiddenLife.features.ChestLockListener;
 import de.itsgraphax.hiddenLife.features.EggDropListener;
@@ -18,6 +19,7 @@ public final class HiddenLife extends JavaPlugin {
     public final HLData data;
 
     public final ComponentLogger logger = getComponentLogger();
+    public final RichText.RichConfigText rt = new RichText.RichConfigText(this);
 
     public HiddenLife() {
         hlp = this;
