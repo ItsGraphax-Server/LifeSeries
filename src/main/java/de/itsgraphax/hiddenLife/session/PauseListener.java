@@ -44,10 +44,12 @@ public final class PauseListener implements Listener {
 
     private static @Nullable Player shouldntBlock(Entity entity) {
         if (!(entity instanceof Player player)) return null;
+
         boolean running = hlp.data.isRunning();
         boolean spectator = player.getGameMode() != GameMode.SPECTATOR;
-        boolean op = player.isOp();
-        return (running && spectator) || op ? null : player;
+        boolean perm = player.hasPermission("hl.bypass.pause");
+
+        return (running && spectator) || perm ? null : player;
     }
 
 

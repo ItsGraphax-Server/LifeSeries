@@ -1,7 +1,8 @@
 package de.itsgraphax.hiddenLife.features;
 
+import de.itsgraphax.hiddenLife.misc.text.NotifType;
+import de.itsgraphax.hiddenLife.misc.text.Notifs;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.block.Block;
 import org.bukkit.block.Chest;
@@ -20,6 +21,8 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 
+import static de.itsgraphax.hiddenLife.HiddenLife.hlp;
+
 public class ChestLockListener implements Listener {
 
     private static final PlainTextComponentSerializer TEXT = PlainTextComponentSerializer.plainText();
@@ -36,12 +39,14 @@ public class ChestLockListener implements Listener {
     }
 
     private void checkAllow(Player player, Chest chest, Cancellable event) {
-        ItemStack heldItem = player.getInventory().getItemInMainHand();
+        if (player.hasPermission("hl.bypass.locks")) return;
+
+        var heldItem = player.getInventory().getItemInMainHand();
 
         if (canUnlock(chest, heldItem)) return;
 
         event.setCancelled(true);
-        player.sendMessage(Component.text("This chest is locked", NamedTextColor.RED));
+        player.sendMessage(Notifs.makeNotif(NotifType.LOCKED, hlp.rt.fromConfig("feature.locks.locked")));
     }
 
     @EventHandler

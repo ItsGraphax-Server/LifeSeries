@@ -8,7 +8,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.EnumSet;
 import java.util.Random;
 
-public class RtpUtility {
+public class RtpUtil {
     private static final Random rand = new Random();
 
     private static final int MAX_ATTEMPTS = 5;

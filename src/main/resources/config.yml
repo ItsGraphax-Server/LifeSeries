@@ -22,3 +22,26 @@ features:
 # Make the plugin force certain rules
 forceRules:
   difficultyHard: true
+
+strings:
+  command:
+    main:
+      reload: "Reloaded the config!"
+    pause:
+      alreadyPaused: "The game is already paused!"
+      pausing: "Pausing the game"
+    unpause:
+      alreadyRunning: "The game is already running!"
+      unpausing: "Unpausing the game"
+    setup:
+      done: "Successfully setup {{PLAYER}}"
+      rtpFailed: "Failed to randomly teleport {{PLAYER}}! Try running the command again"
+    lives:
+      query: "{{PLAYER}} has {{LIVES}} lives"
+      set: "{{PLAYER}} now has {{LIVES}} lives"
+      unset: "Unset {{PLAYER}}'s lives"
+  feature:
+    spawnerBlock:
+      blocked: "This type of spawner is blocked"
+    locks:
+      locked: "You must use an item with the same name as the chest to open or break it!"

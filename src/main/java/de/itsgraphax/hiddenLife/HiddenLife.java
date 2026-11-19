@@ -2,7 +2,7 @@ package de.itsgraphax.hiddenLife;
 
 import de.itsgraphax.grphxLib.shorthands.OnEnable;
 import de.itsgraphax.grphxLib.utils.RichText;
-import de.itsgraphax.hiddenLife.commands.DebugBrigadier;
+import de.itsgraphax.hiddenLife.commands.*;
 import de.itsgraphax.hiddenLife.features.ChestLockListener;
 import de.itsgraphax.hiddenLife.features.EggDropListener;
 import de.itsgraphax.hiddenLife.features.SpawnerBlocker;
@@ -42,7 +42,11 @@ public final class HiddenLife extends JavaPlugin {
 
         OnEnable.registerCommands(
                 this,
-                DebugBrigadier::register
+                MainCommandBrigadier::register,
+                LivesCommandBrigadier::register,
+                PauseCommandBrigadier::register,
+                UnpauseCommandBrigadier::register,
+                SetupCommandBrigadier::register
         );
 
         Bukkit.getScheduler().runTaskTimer(this, PauseListener::tick, 1, 1);

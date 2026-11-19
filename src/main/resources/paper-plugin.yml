@@ -9,3 +9,30 @@ load: STARTUP
 authors: [ ItsGraphax ]
 website: itsgraphax.de
 
+default-perm: op
+permissions:
+  hl.command:
+    description: "Access to any command"
+    children:
+      hl.command.pause:
+        description: "Use the /pause command, freezing the game and players."
+      hl.command.unpause:
+        description: "Use the /unpause command, unfreezing the game and players"
+      hl.command.setup:
+        description: "Use the /setup command setting up a player for normal gameplay"
+      hl.command.lives:
+        description: "Manage player's lives"
+        children:
+          hl.command.lives.query:
+            description: "Query player's lives"
+          hl.command.lives.set:
+            description: "Set player's lives"
+  hl.bypass:
+    description: "Bypass any barrier set by the plugin"
+    children:
+      hl.bypass.spawner:
+        description: "Bypass blocked spawn eggs in the spawner"
+      hl.bypass.pause:
+        description: "Not be freezed while the game is paused"
+      hl.bypass.locks:
+        description: "Bypass chest locks"

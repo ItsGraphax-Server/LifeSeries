@@ -1,7 +1,7 @@
 package de.itsgraphax.hiddenLife.features;
 
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
+import de.itsgraphax.hiddenLife.misc.text.NotifType;
+import de.itsgraphax.hiddenLife.misc.text.Notifs;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
@@ -14,9 +14,14 @@ import static de.itsgraphax.hiddenLife.HiddenLife.hlp;
 public class SpawnerBlocker implements Listener {
     @EventHandler
     void onInteract(PlayerInteractEvent event) {
+        if (event.getPlayer().hasPermission("hl.bypass.spawner")) return;
+
         Block block = event.getClickedBlock();
-        if (block == null || block.getType() != Material.SPAWNER ||
-        event.getItem() == null) return;
+
+        if (block == null ||
+                block.getType() != Material.SPAWNER ||
+                event.getItem() == null) return;
+
         if (!(event.getItem().getItemMeta() instanceof SpawnEggMeta meta)) return;
 
         var spawnedEntity = meta.getSpawnedEntity();
@@ -25,8 +30,6 @@ public class SpawnerBlocker implements Listener {
 
         if (!hlp.getConfig().getStringList("features.blockedSpawners").contains(name)) return;
 
-        event.getPlayer().sendMessage(Component
-                .text("That spawner type is blocked!")
-                .color(NamedTextColor.RED));
+        event.getPlayer().sendMessage(Notifs.makeNotif(NotifType.LOCKED, hlp.rt.fromConfig("feature.spawnerBlock.blocked")));
     }
 }
