@@ -1,13 +1,13 @@
-package de.itsgraphax.hiddenLife.lives;
+package de.itsgraphax.lifeSeries.lives;
 
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 
-import static de.itsgraphax.hiddenLife.HiddenLife.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
 
-public class LifeListener implements Listener {
+public final class LifeListener implements Listener {
     @EventHandler
     void onPlayerDeath(PlayerDeathEvent event) {
         LifeAmountManager.removeLife(event.getPlayer());

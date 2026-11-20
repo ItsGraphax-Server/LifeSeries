@@ -1,8 +1,8 @@
-package de.itsgraphax.hiddenLife.commands;
+package de.itsgraphax.lifeSeries.commands;
 
-import de.itsgraphax.hiddenLife.misc.Utils;
-import de.itsgraphax.hiddenLife.misc.text.NotifType;
-import de.itsgraphax.hiddenLife.misc.text.Notifs;
+import de.itsgraphax.lifeSeries.misc.Utils;
+import de.itsgraphax.lifeSeries.misc.text.NotifType;
+import de.itsgraphax.lifeSeries.misc.text.Notifs;
 import net.kyori.adventure.key.Key;
 import net.strokkur.commands.Command;
 import net.strokkur.commands.Executes;
@@ -10,11 +10,11 @@ import net.strokkur.commands.paper.Description;
 import net.strokkur.commands.permission.Permission;
 import org.bukkit.command.CommandSender;
 
-import static de.itsgraphax.hiddenLife.HiddenLife.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
 
 @Command("pause")
 @Description("Pauses the game and players")
-@Permission("hl.command.pause")
+@Permission("lifeseries.command.pause")
 public class PauseCommand {
     @Executes
     void pause(CommandSender s) {

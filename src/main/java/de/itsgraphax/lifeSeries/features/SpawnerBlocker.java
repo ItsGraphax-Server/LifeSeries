@@ -1,7 +1,7 @@
-package de.itsgraphax.hiddenLife.features;
+package de.itsgraphax.lifeSeries.features;
 
-import de.itsgraphax.hiddenLife.misc.text.NotifType;
-import de.itsgraphax.hiddenLife.misc.text.Notifs;
+import de.itsgraphax.lifeSeries.misc.text.NotifType;
+import de.itsgraphax.lifeSeries.misc.text.Notifs;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
@@ -9,12 +9,12 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.meta.SpawnEggMeta;
 
-import static de.itsgraphax.hiddenLife.HiddenLife.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
 
-public class SpawnerBlocker implements Listener {
+public final class SpawnerBlocker implements Listener {
     @EventHandler
     void onInteract(PlayerInteractEvent event) {
-        if (event.getPlayer().hasPermission("hl.bypass.spawner")) return;
+        if (event.getPlayer().hasPermission("lifeseries.bypass.spawner")) return;
 
         Block block = event.getClickedBlock();
 

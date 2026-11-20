@@ -1,4 +1,4 @@
-package de.itsgraphax.hiddenLife;
+package de.itsgraphax.lifeSeries;
 
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.plugin.bootstrap.PluginBootstrap;
@@ -9,7 +9,7 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 
-class HiddenLifeBootstrap implements PluginBootstrap {
+final class LifeSeriesBootstrap implements PluginBootstrap {
 
     @Override
     public void bootstrap(final BootstrapContext context) {

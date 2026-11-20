@@ -1,30 +1,30 @@
-package de.itsgraphax.hiddenLife;
+package de.itsgraphax.lifeSeries;
 
 import de.itsgraphax.grphxLib.shorthands.OnEnable;
 import de.itsgraphax.grphxLib.utils.RichText;
-import de.itsgraphax.hiddenLife.commands.*;
-import de.itsgraphax.hiddenLife.features.ChestLockListener;
-import de.itsgraphax.hiddenLife.features.EggDropListener;
-import de.itsgraphax.hiddenLife.features.SpawnerBlocker;
-import de.itsgraphax.hiddenLife.lives.LifeListener;
-import de.itsgraphax.hiddenLife.misc.ConfigReloader;
-import de.itsgraphax.hiddenLife.session.PauseListener;
+import de.itsgraphax.lifeSeries.commands.*;
+import de.itsgraphax.lifeSeries.features.ChestLockListener;
+import de.itsgraphax.lifeSeries.features.EggDropListener;
+import de.itsgraphax.lifeSeries.features.PauseListener;
+import de.itsgraphax.lifeSeries.features.SpawnerBlocker;
+import de.itsgraphax.lifeSeries.lives.LifeListener;
+import de.itsgraphax.lifeSeries.misc.ConfigReloader;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class HiddenLife extends JavaPlugin {
-    public static HiddenLife hlp;
+public final class LifeSeries extends JavaPlugin {
+    public static LifeSeries hlp;
 
-    public final HLData data;
+    public final LifeSeriesData data;
 
     public final ComponentLogger logger = getComponentLogger();
     public final RichText.RichConfigText rt = new RichText.RichConfigText(this);
 
-    public HiddenLife() {
+    public LifeSeries() {
         hlp = this;
 
-        data = new HLData();
+        data = new LifeSeriesData();
     }
 
     @Override

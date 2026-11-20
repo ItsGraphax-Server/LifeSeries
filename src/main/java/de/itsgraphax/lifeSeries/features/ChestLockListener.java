@@ -1,7 +1,7 @@
-package de.itsgraphax.hiddenLife.features;
+package de.itsgraphax.lifeSeries.features;
 
-import de.itsgraphax.hiddenLife.misc.text.NotifType;
-import de.itsgraphax.hiddenLife.misc.text.Notifs;
+import de.itsgraphax.lifeSeries.misc.text.NotifType;
+import de.itsgraphax.lifeSeries.misc.text.Notifs;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.block.Block;
@@ -21,9 +21,9 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 
-import static de.itsgraphax.hiddenLife.HiddenLife.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
 
-public class ChestLockListener implements Listener {
+public final class ChestLockListener implements Listener {
 
     private static final PlainTextComponentSerializer TEXT = PlainTextComponentSerializer.plainText();
 
@@ -39,7 +39,7 @@ public class ChestLockListener implements Listener {
     }
 
     private void checkAllow(Player player, Chest chest, Cancellable event) {
-        if (player.hasPermission("hl.bypass.locks")) return;
+        if (player.hasPermission("lifeseries.bypass.locks")) return;
 
         var heldItem = player.getInventory().getItemInMainHand();
 

@@ -1,9 +1,9 @@
-package de.itsgraphax.hiddenLife.commands;
+package de.itsgraphax.lifeSeries.commands;
 
-import de.itsgraphax.hiddenLife.lives.LifeAmountManager;
-import de.itsgraphax.hiddenLife.misc.RtpUtil;
-import de.itsgraphax.hiddenLife.misc.text.NotifType;
-import de.itsgraphax.hiddenLife.misc.text.Notifs;
+import de.itsgraphax.lifeSeries.lives.LifeAmountManager;
+import de.itsgraphax.lifeSeries.misc.RtpUtil;
+import de.itsgraphax.lifeSeries.misc.text.NotifType;
+import de.itsgraphax.lifeSeries.misc.text.Notifs;
 import net.strokkur.commands.Command;
 import net.strokkur.commands.Executes;
 import net.strokkur.commands.paper.Description;
@@ -13,11 +13,11 @@ import org.bukkit.GameMode;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import static de.itsgraphax.hiddenLife.HiddenLife.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
 
 @Command("setup")
 @Description("Sets up a player with the default amount of lives, in survival mode in a random location")
-@Permission("hl.command.setup")
+@Permission("lifeseries.command.setup")
 public class SetupCommand {
     @Executes()
     void setup(CommandSender s, Player player) {

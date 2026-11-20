@@ -1,8 +1,8 @@
-package de.itsgraphax.hiddenLife.commands;
+package de.itsgraphax.lifeSeries.commands;
 
-import de.itsgraphax.hiddenLife.lives.LifeAmountManager;
-import de.itsgraphax.hiddenLife.misc.text.NotifType;
-import de.itsgraphax.hiddenLife.misc.text.Notifs;
+import de.itsgraphax.lifeSeries.lives.LifeAmountManager;
+import de.itsgraphax.lifeSeries.misc.text.NotifType;
+import de.itsgraphax.lifeSeries.misc.text.Notifs;
 import net.strokkur.commands.Command;
 import net.strokkur.commands.Executes;
 import net.strokkur.commands.Subcommand;
@@ -11,14 +11,14 @@ import net.strokkur.commands.permission.Permission;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import static de.itsgraphax.hiddenLife.HiddenLife.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
 
 @Command("lives")
 @Description("Manage players' lives")
-@Permission("hl.command.lives")
+@Permission("lifeseries.command.lives")
 public class LivesCommand {
     @Executes("query")
-    @Permission("hl.command.lives.query")
+    @Permission("lifeseries.command.lives.query")
     void query(CommandSender s, Player player) {
         s.sendMessage(Notifs.makeNotif(NotifType.COMMAND_SUCCESS, hlp.rt.fromConfig(
                 "command.lives.query",
@@ -28,7 +28,7 @@ public class LivesCommand {
     }
 
     @Subcommand("set")
-    @Permission("hl.command.lives.set")
+    @Permission("lifeseries.command.lives.set")
     static class SetSub {
         @Executes
         void set(CommandSender s, Player player, int amount) {

@@ -1,4 +1,4 @@
-package de.itsgraphax.hiddenLife.session;
+package de.itsgraphax.lifeSeries.features;
 
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
@@ -15,7 +15,7 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.jetbrains.annotations.Nullable;
 
-import static de.itsgraphax.hiddenLife.HiddenLife.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
 
 public final class PauseListener implements Listener {
     // boss bar
@@ -47,7 +47,7 @@ public final class PauseListener implements Listener {
 
         boolean running = hlp.data.isRunning();
         boolean spectator = player.getGameMode() != GameMode.SPECTATOR;
-        boolean perm = player.hasPermission("hl.bypass.pause");
+        boolean perm = player.hasPermission("lifeseries.bypass.pause");
 
         return (running && spectator) || perm ? null : player;
     }

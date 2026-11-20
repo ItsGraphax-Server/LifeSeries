@@ -1,4 +1,4 @@
-package de.itsgraphax.hiddenLife.misc.text;
+package de.itsgraphax.lifeSeries.misc.text;
 
 public enum NotifType {
     COMMAND_SUCCESS("<✔>", "<green>"),

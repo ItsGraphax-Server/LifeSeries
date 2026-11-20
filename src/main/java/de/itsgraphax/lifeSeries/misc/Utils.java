@@ -1,11 +1,11 @@
-package de.itsgraphax.hiddenLife.misc;
+package de.itsgraphax.lifeSeries.misc;
 
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import org.bukkit.Bukkit;
 
-public class Utils {
+public final class Utils {
     public static Audience onlineAudience() {
         return Audience.audience(Bukkit.getOnlinePlayers());
     }

@@ -1,4 +1,4 @@
-package de.itsgraphax.hiddenLife.misc;
+package de.itsgraphax.lifeSeries.misc;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Difficulty;
@@ -6,7 +6,7 @@ import org.bukkit.Difficulty;
 import java.util.ArrayList;
 import java.util.List;
 
-import static de.itsgraphax.hiddenLife.HiddenLife.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
 
 public final class ConfigReloader {
     private static void verify() {

@@ -1,8 +1,8 @@
-package de.itsgraphax.hiddenLife.misc.text;
+package de.itsgraphax.lifeSeries.misc.text;
 
 import net.kyori.adventure.text.Component;
 
-import static de.itsgraphax.hiddenLife.HiddenLife.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
 
 public class Notifs {
     public static Component makeNotif(NotifType type, Component text) {

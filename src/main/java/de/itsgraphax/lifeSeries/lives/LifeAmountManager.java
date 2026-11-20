@@ -1,6 +1,6 @@
-package de.itsgraphax.hiddenLife.lives;
+package de.itsgraphax.lifeSeries.lives;
 
-import de.itsgraphax.hiddenLife.misc.Utils;
+import de.itsgraphax.lifeSeries.misc.Utils;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
@@ -13,7 +13,7 @@ import org.bukkit.scoreboard.Team;
 
 import java.util.Date;
 
-import static de.itsgraphax.hiddenLife.HiddenLife.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
 
 public final class LifeAmountManager {
     private static final NamespacedKey LIFE_AMOUNT_KEY = new NamespacedKey(hlp, "lifeAmount");

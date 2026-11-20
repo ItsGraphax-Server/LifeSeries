@@ -1,14 +1,14 @@
-package de.itsgraphax.hiddenLife;
+package de.itsgraphax.lifeSeries;
 
 import de.itsgraphax.grphxLib.utils.DataManager;
-import de.itsgraphax.hiddenLife.misc.Utils;
-import de.itsgraphax.hiddenLife.session.PauseListener;
+import de.itsgraphax.lifeSeries.misc.Utils;
+import de.itsgraphax.lifeSeries.features.PauseListener;
 import org.bukkit.Bukkit;
 
-import static de.itsgraphax.hiddenLife.HiddenLife.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
 
-public class HLData extends DataManager {
-    public HLData() {
+public final class LifeSeriesData extends DataManager {
+    public LifeSeriesData() {
         super("data.yml", hlp);
 
         running = data.getBoolean("running", false);

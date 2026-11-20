@@ -1,4 +1,4 @@
-package de.itsgraphax.hiddenLife.misc;
+package de.itsgraphax.lifeSeries.misc;
 
 import org.bukkit.*;
 import org.bukkit.entity.Player;
@@ -8,7 +8,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.EnumSet;
 import java.util.Random;
 
-public class RtpUtil {
+public final class RtpUtil {
     private static final Random rand = new Random();
 
     private static final int MAX_ATTEMPTS = 5;

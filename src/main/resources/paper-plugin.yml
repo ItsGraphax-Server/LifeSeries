@@ -1,38 +1,41 @@
-name: HiddenLife
+name: LifeSeries
 version: '${version}'
 
-main: de.itsgraphax.hiddenLife.HiddenLife
-bootstrapper: de.itsgraphax.hiddenLife.HiddenLifeBootstrap
+main: de.itsgraphax.lifeSeries.LifeSeries
+bootstrapper: de.itsgraphax.lifeSeries.LifeSeriesBootstrap
 api-version: '26.3'
 load: STARTUP
 
 authors: [ ItsGraphax ]
 website: itsgraphax.de
+description: "A base Plugin including most features found in Grian's different life series iterations!"
 
 default-perm: op
 permissions:
-  hl.command:
+  lifeseries.command:
     description: "Access to any command"
     children:
-      hl.command.pause:
+      lifeseries.command.pause:
         description: "Use the /pause command, freezing the game and players."
-      hl.command.unpause:
+      lifeseries.command.unpause:
         description: "Use the /unpause command, unfreezing the game and players"
-      hl.command.setup:
+      lifeseries.command.setup:
         description: "Use the /setup command setting up a player for normal gameplay"
-      hl.command.lives:
+      lifeseries.command.lives:
         description: "Manage player's lives"
         children:
-          hl.command.lives.query:
+          lifeseries.command.lives.query:
             description: "Query player's lives"
-          hl.command.lives.set:
+          lifeseries.command.lives.set:
             description: "Set player's lives"
-  hl.bypass:
+  lifeseries.bypass:
     description: "Bypass any barrier set by the plugin"
     children:
-      hl.bypass.spawner:
+      lifeseries.bypass.spawner:
         description: "Bypass blocked spawn eggs in the spawner"
-      hl.bypass.pause:
+      lifeseries.bypass.pause:
         description: "Not be freezed while the game is paused"
-      hl.bypass.locks:
+      lifeseries.bypass.locks:
         description: "Bypass chest locks"
+      lifeseries.bypass.mining:
+        description: "Bypass the time limit on mining"

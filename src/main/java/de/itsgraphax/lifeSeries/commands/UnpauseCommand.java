@@ -1,9 +1,9 @@
-package de.itsgraphax.hiddenLife.commands;
+package de.itsgraphax.lifeSeries.commands;
 
-import de.itsgraphax.hiddenLife.misc.Utils;
-import de.itsgraphax.hiddenLife.misc.text.NotifType;
-import de.itsgraphax.hiddenLife.misc.text.Notifs;
-import de.itsgraphax.hiddenLife.session.PauseListener;
+import de.itsgraphax.lifeSeries.misc.Utils;
+import de.itsgraphax.lifeSeries.misc.text.NotifType;
+import de.itsgraphax.lifeSeries.misc.text.Notifs;
+import de.itsgraphax.lifeSeries.features.PauseListener;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -17,11 +17,11 @@ import org.bukkit.command.CommandSender;
 
 import java.time.Duration;
 
-import static de.itsgraphax.hiddenLife.HiddenLife.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
 
 @Command("unpause")
 @Description("Unpauses the game and players")
-@Permission("hl.command.unpause")
+@Permission("lifeseries.command.unpause")
 public class UnpauseCommand {
     private void unpauseTimer(int step) {
         if (step < 1) {

@@ -1,4 +1,4 @@
-package de.itsgraphax.hiddenLife.features;
+package de.itsgraphax.lifeSeries.features;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -10,9 +10,9 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Random;
 
-import static de.itsgraphax.hiddenLife.HiddenLife.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
 
-public class EggDropListener implements Listener {
+public final class EggDropListener implements Listener {
     private static final Random rand = new Random();
 
     @EventHandler

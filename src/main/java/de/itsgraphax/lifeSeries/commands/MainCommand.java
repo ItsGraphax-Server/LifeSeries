@@ -1,19 +1,19 @@
-package de.itsgraphax.hiddenLife.commands;
+package de.itsgraphax.lifeSeries.commands;
 
-import de.itsgraphax.hiddenLife.misc.ConfigReloader;
-import de.itsgraphax.hiddenLife.misc.text.NotifType;
-import de.itsgraphax.hiddenLife.misc.text.Notifs;
+import de.itsgraphax.lifeSeries.misc.ConfigReloader;
+import de.itsgraphax.lifeSeries.misc.text.NotifType;
+import de.itsgraphax.lifeSeries.misc.text.Notifs;
 import net.strokkur.commands.Aliases;
 import net.strokkur.commands.Command;
 import net.strokkur.commands.Executes;
 import net.strokkur.commands.permission.Permission;
 import org.bukkit.command.CommandSender;
 
-import static de.itsgraphax.hiddenLife.HiddenLife.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
 
 @Command("hiddenlife")
 @Aliases("hl")
-@Permission("hl.command.main")
+@Permission("lifeseries.command.main")
 public class MainCommand {
     @Executes("reload")
     void reload(CommandSender s) {
