@@ -13,10 +13,10 @@ import org.bukkit.scoreboard.Team;
 
 import java.util.Date;
 
-import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.lsp;
 
 public final class LifeAmountManager {
-    private static final NamespacedKey LIFE_AMOUNT_KEY = new NamespacedKey(hlp, "lifeAmount");
+    private static final NamespacedKey LIFE_AMOUNT_KEY = new NamespacedKey(lsp, "life_amount");
 
     public static void setLives(Player player, int amount) {
         if (amount < 1) {
@@ -59,10 +59,10 @@ public final class LifeAmountManager {
 
 
     static TextColor getColor(int lives) {
-        if (lives < 0 || lives > hlp.getConfig().getInt("lives.amount"))
+        var colors = lsp.getConfig().getStringList("lives.colors");
+        if (lives < 0 || lives >= colors.size())
             throw new RuntimeException("Tried to get color of an impossible amount of lives");
 
-        var colors = hlp.getConfig().getStringList("lives.colors");
         return TextColor.fromHexString(
                 colors.get(lives)
         );
@@ -78,6 +78,7 @@ public final class LifeAmountManager {
         if (team == null) {
             team = scoreboard.registerNewTeam(teamName);
             team.color(nearest);
+            team.setCanSeeFriendlyInvisibles(false);
         }
         team.addEntry(player.getName());
 
@@ -91,15 +92,7 @@ public final class LifeAmountManager {
         player.setPlayerListOrder(lives > 0 ? lives : 99999);
         setColor(player, getColor(lives));
 
-        if (lives == 0) {
-            for (var pI : Bukkit.getOnlinePlayers()) {
-                if (getLives(pI) == 0) continue;
-                pI.unlistPlayer(player);
-            }
-        } else {
-            for (var pI : Bukkit.getOnlinePlayers()) {
-                pI.listPlayer(player);
-            }
-        }
+        if (lives == 0) player.setGameMode(GameMode.SPECTATOR);
+
     }
 }

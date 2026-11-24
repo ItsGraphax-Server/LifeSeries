@@ -1,1 +1,1 @@
-rootProject.name = "HiddenLife"
+rootProject.name = "LifeSeries"

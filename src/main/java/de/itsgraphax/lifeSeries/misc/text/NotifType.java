@@ -4,7 +4,8 @@ public enum NotifType {
     COMMAND_SUCCESS("<✔>", "<green>"),
     COMMAND_ERROR("<✖>", "<red>"),
     PAUSE_STATUS("[⌛]", "<yellow>"),
-    LOCKED("(\uD83D)", "<red>");
+    LOCKED("(\uD83D)", "<red>"),
+    MINING("(⛏)", "<yellow>");
 
 
     private final String icon;

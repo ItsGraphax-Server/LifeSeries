@@ -11,7 +11,7 @@ import net.strokkur.commands.permission.Permission;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.lsp;
 
 @Command("lives")
 @Description("Manage players' lives")
@@ -20,7 +20,7 @@ public class LivesCommand {
     @Executes("query")
     @Permission("lifeseries.command.lives.query")
     void query(CommandSender s, Player player) {
-        s.sendMessage(Notifs.makeNotif(NotifType.COMMAND_SUCCESS, hlp.rt.fromConfig(
+        s.sendMessage(Notifs.create(NotifType.COMMAND_SUCCESS, lsp.rt.fromConfig(
                 "command.lives.query",
                 "PLAYER", player.getName(),
                 "LIVES", String.valueOf(LifeAmountManager.getLives(player))
@@ -33,7 +33,7 @@ public class LivesCommand {
         @Executes
         void set(CommandSender s, Player player, int amount) {
             LifeAmountManager.setLives(player, amount);
-            s.sendMessage(Notifs.makeNotif(NotifType.COMMAND_SUCCESS, hlp.rt.fromConfig(
+            s.sendMessage(Notifs.create(NotifType.COMMAND_SUCCESS, lsp.rt.fromConfig(
                     "command.lives.set",
                     "PLAYER", player.getName(),
                     "LIVES", String.valueOf(amount)
@@ -43,7 +43,7 @@ public class LivesCommand {
         @Executes
         void unset(CommandSender s, Player player) {
             LifeAmountManager.unsetLives(player);
-            s.sendMessage(Notifs.makeNotif(NotifType.COMMAND_SUCCESS, hlp.rt.fromConfig(
+            s.sendMessage(Notifs.create(NotifType.COMMAND_SUCCESS, lsp.rt.fromConfig(
                     "command.lives.unset",
                     "PLAYER", player.getName()
             )));

@@ -9,16 +9,16 @@ import net.strokkur.commands.Executes;
 import net.strokkur.commands.permission.Permission;
 import org.bukkit.command.CommandSender;
 
-import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.lsp;
 
-@Command("hiddenlife")
-@Aliases("hl")
+@Command("lifeseries")
+@Aliases("ls")
 @Permission("lifeseries.command.main")
 public class MainCommand {
     @Executes("reload")
     void reload(CommandSender s) {
         ConfigReloader.reload();
 
-        s.sendMessage(Notifs.makeNotif(NotifType.COMMAND_SUCCESS, hlp.rt.fromConfig("command.main.reload")));
+        s.sendMessage(Notifs.create(NotifType.COMMAND_SUCCESS, lsp.rt.fromConfig("command.main.reload")));
     }
 }

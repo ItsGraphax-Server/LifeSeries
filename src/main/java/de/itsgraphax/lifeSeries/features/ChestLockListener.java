@@ -21,7 +21,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 
-import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.lsp;
 
 public final class ChestLockListener implements Listener {
 
@@ -46,7 +46,7 @@ public final class ChestLockListener implements Listener {
         if (canUnlock(chest, heldItem)) return;
 
         event.setCancelled(true);
-        player.sendMessage(Notifs.makeNotif(NotifType.LOCKED, hlp.rt.fromConfig("feature.locks.locked")));
+        player.sendMessage(Notifs.create(NotifType.LOCKED, lsp.rt.fromConfig("feature.chestLocked")));
     }
 
     @EventHandler

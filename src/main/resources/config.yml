@@ -1,27 +1,50 @@
 lives:
-  amount: 6
+  default: 3
   colors:
-    - "#404040"
-    - "#AA0000"
-    - "#FF5555"
-    - "#FFAA00"
-    - "#FFFF55"
-    - "#55FF55"
-    - "#00AA00"
+    - "#404040" # Gray
+    - "#FF5555" # Red
+    - "#FFFF55" # Yellow
+    - "#55FF55" # Green
+    # Adding extra colors is supported for example if you want to give players a random amount of them or balance out the game
+    - "#00AA00" # Dark Green
+    - "#00AA00" # Dark Green
+    - "#00AA00" # Dark Green
+
+    # Other colors from the life series
+    # - "#AA0000" # Dark Red
+    # - "#FFAA00" # Orange / Dark Yellow
 
 death:
-  keepInventory: true
-  banOnElimination: true
+  keepInventory: true # Keep inventory will be always off if one dies with 1 life left (elimination)
+  banOnElimination: true # If the player should get banned once they reach 0 lives
 
 features:
+  # A decimal percentage of the probability that any mob will drop their spawn egg
   mobEggDropChance: 0.05
-  blockedSpawners:
+  # Types of spawners that are blocked from use
+  blockedSpawnerItems:
     - CREEPER
     - ENDERMAN
+  # The amount of seconds that can be spent underground before one can no longer berak ores
+  miningLimitSeconds: 1200
 
-# Make the plugin force certain rules
-forceRules:
-  difficultyHard: true
+# Make the plugin apply certain rules by default
+rules:
+  difficulty: HARD # Set the difficulty. Leave empty to ignore
+  worldborder: 400.0 # Sets the worldborder radius. Leave empty to ignore
+  disableAnvilEnchants: true # Disable enchanting items using enchanting books or merging item's enchantments
+
+# Life Skins
+# The plugin has an option to put skins on players corresponding to the current amount of lives.
+#  As this plugin does not use AI for that cause no you will need to create variations per player.
+#  You can do this by downloading the skin of the player (through namemc or something else) and retexture it to maybe have red eyes or whatever.
+#  Then you want to put that skin in the "skins" folder in a subfolder with just the UUID (https://mcuuid.net) of the player and then in the color code in uppercase.
+#  Example for ItsGraphax on yellow life: skins/a52e37c8-a138-4ac1-a97a-ad5e3abba0bb/#FF5555.png
+#  I like to put the username as an empty file in the subfolder because managing UUID's can become messy
+# You need to get an API key with mineskin.org for that to work. Do not share this api key anywhere and only put it in this config.
+#  (Also just generally, you want to verify that services asking for your api key are legit, like this one.
+#   If this were a malicious plugin it could send tons of api requests and block your account on mineskin)
+mineskin-key:
 
 strings:
   command:
@@ -40,8 +63,12 @@ strings:
       query: "{{PLAYER}} has {{LIVES}} lives"
       set: "{{PLAYER}} now has {{LIVES}} lives"
       unset: "Unset {{PLAYER}}'s lives"
-  feature:
-    spawnerBlock:
-      blocked: "This type of spawner is blocked"
-    locks:
-      locked: "You must use an item with the same name as the chest to open or break it!"
+    session:
+      query: "The current session id is {{ID}}"
+      set: "Set the session id to {{ID}}"
+      next: "Advanced the session id to {{ID}}"
+  features:
+    spawnerBlocked: "This type of spawner is blocked!"
+    chestLocked: "You must use an item with the same name as the chest to open or break it!"
+    miningLimitReached: "You have just surpassed the maximum time allowed to be spent underground. You will no longer be able to mine ores."
+    miningLimitTriggered: "You can't break this block! You have surpassed the maximum time allowed to be spent underground."

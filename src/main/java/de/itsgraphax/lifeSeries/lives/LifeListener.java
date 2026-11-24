@@ -5,7 +5,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 
-import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.lsp;
 
 public final class LifeListener implements Listener {
     @EventHandler
@@ -13,7 +13,7 @@ public final class LifeListener implements Listener {
         LifeAmountManager.removeLife(event.getPlayer());
 
         int lives = LifeAmountManager.getLives(event.getPlayer());
-        boolean keepInventory = hlp.getConfig().getBoolean("death.keepInventory");
+        boolean keepInventory = lsp.getConfig().getBoolean("death.keepInventory");
         if (lives > 0 && keepInventory) {
             event.setKeepInventory(true);
             event.getDrops().clear();

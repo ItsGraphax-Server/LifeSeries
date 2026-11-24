@@ -1,8 +1,8 @@
 {
     "pack": {
         "description": [
-            {"color": "green", "text": "Hidden "},
-            {"color": "yellow", "text": "Life "},
+            {"color": "green", "text": "Life "},
+            {"color": "yellow", "text": "Series "},
             {"color": "red", "text": "Datapack\n"},
             {"color": "dark_gray", "text": "Developed with ❤ by ItsGraphax"}
         ],

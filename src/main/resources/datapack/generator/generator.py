@@ -8,9 +8,9 @@ CONFIG = {
         "targets": {
             "ore_coal.*": 1 / 3,
             "ore_copper.*": 1 / 6,
-            "ore_iron.*": 1 / 3.5,
+            "ore_iron.*": 1 / 3.3,
             "ore_gold.*": 1 / 6,
-            "ore_diamond.*": 1 / 3,
+            "ore_diamond.*": 1 / 2.5,
             "ore_ancient_debris.*": 1 / 3,
             "ore_lapis.*": 1 / 5,
             "ore_quartz.*": 1 / 5,

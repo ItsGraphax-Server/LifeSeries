@@ -17,7 +17,7 @@ import org.bukkit.command.CommandSender;
 
 import java.time.Duration;
 
-import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.lsp;
 
 @Command("unpause")
 @Description("Unpauses the game and players")
@@ -25,7 +25,7 @@ import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
 public class UnpauseCommand {
     private void unpauseTimer(int step) {
         if (step < 1) {
-            hlp.data.setRunning(true);
+            lsp.data.setRunning(true);
             PauseListener.bar.progress(1f);
             Utils.playGlobalSound(Key.key("block.respawn_anchor.charge"));
         } else {
@@ -42,21 +42,21 @@ public class UnpauseCommand {
 
     @Executes
     void unpause(CommandSender s, boolean instant) {
-        if (hlp.data.isRunning()) {
-            s.sendMessage(Notifs.makeNotif(NotifType.COMMAND_ERROR, hlp.rt.fromConfig("command.unpause.alreadyRunning")));
+        if (lsp.data.isRunning()) {
+            s.sendMessage(Notifs.create(NotifType.COMMAND_ERROR, lsp.rt.fromConfig("command.unpause.alreadyRunning")));
             return;
         }
 
-        s.sendMessage(Notifs.makeNotif(NotifType.COMMAND_SUCCESS, hlp.rt.fromConfig("command.unpause.unpausing")));
+        s.sendMessage(Notifs.create(NotifType.COMMAND_SUCCESS, lsp.rt.fromConfig("command.unpause.unpausing")));
         if (instant) {
             unpauseTimer(0);
         } else {
             var sc = Bukkit.getScheduler();
 
             unpauseTimer(3);
-            sc.runTaskLater(hlp, _ -> unpauseTimer(2), 20);
-            sc.runTaskLater(hlp, _ -> unpauseTimer(1), 40);
-            sc.runTaskLater(hlp, _ -> unpauseTimer(0), 60);
+            sc.runTaskLater(lsp, _ -> unpauseTimer(2), 20);
+            sc.runTaskLater(lsp, _ -> unpauseTimer(1), 40);
+            sc.runTaskLater(lsp, _ -> unpauseTimer(0), 60);
         }
     }
 

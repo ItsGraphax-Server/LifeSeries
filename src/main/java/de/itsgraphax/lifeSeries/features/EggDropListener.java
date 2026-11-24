@@ -10,7 +10,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Random;
 
-import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.lsp;
 
 public final class EggDropListener implements Listener {
     private static final Random rand = new Random();
@@ -21,7 +21,7 @@ public final class EggDropListener implements Listener {
 
         Material egg = Bukkit.getItemFactory().getSpawnEgg(mob.getType());
 
-        double dropChance = hlp.getConfig().getDouble("features.mobEggDropChance");
+        double dropChance = lsp.getConfig().getDouble("features.mobEggDropChance");
         if (egg == null || rand.nextDouble() >= dropChance) return;
 
         event.getDrops().add(ItemStack.of(egg));

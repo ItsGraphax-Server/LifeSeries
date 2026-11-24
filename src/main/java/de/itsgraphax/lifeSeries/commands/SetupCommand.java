@@ -13,7 +13,7 @@ import org.bukkit.GameMode;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.lsp;
 
 @Command("setup")
 @Description("Sets up a player with the default amount of lives, in survival mode in a random location")
@@ -21,7 +21,7 @@ import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
 public class SetupCommand {
     @Executes()
     void setup(CommandSender s, Player player) {
-        LifeAmountManager.setLives(player, hlp.getConfig().getInt("lives.amount"));
+        LifeAmountManager.setLives(player, lsp.getConfig().getInt("lives.default"));
 
         player.setGameMode(GameMode.SURVIVAL);
 
@@ -29,9 +29,9 @@ public class SetupCommand {
         var result = RtpUtil.rtp(player, wb.getCenter(), Math.min((int) wb.getSize() / 2, 5000));
 
         if (!result)
-            s.sendMessage(Notifs.makeNotif(NotifType.COMMAND_ERROR, hlp.rt.fromConfig("command.setup.rtpFailed",
+            s.sendMessage(Notifs.create(NotifType.COMMAND_ERROR, lsp.rt.fromConfig("command.setup.rtpFailed",
                     "PLAYER", player.getName())));
-        s.sendMessage(Notifs.makeNotif(NotifType.COMMAND_SUCCESS, hlp.rt.fromConfig("command.setup.done",
+        s.sendMessage(Notifs.create(NotifType.COMMAND_SUCCESS, lsp.rt.fromConfig("command.setup.done",
                 "PLAYER", player.getName())));
     }
 }

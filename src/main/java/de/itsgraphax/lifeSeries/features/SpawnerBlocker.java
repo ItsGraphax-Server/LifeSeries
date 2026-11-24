@@ -7,9 +7,9 @@ import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.inventory.meta.SpawnEggMeta;
+import org.bukkit.inventory.ItemStack;
 
-import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.lsp;
 
 public final class SpawnerBlocker implements Listener {
     @EventHandler
@@ -18,18 +18,15 @@ public final class SpawnerBlocker implements Listener {
 
         Block block = event.getClickedBlock();
 
+        ItemStack item = event.getItem();
         if (block == null ||
                 block.getType() != Material.SPAWNER ||
-                event.getItem() == null) return;
+                item == null) return;
 
-        if (!(event.getItem().getItemMeta() instanceof SpawnEggMeta meta)) return;
+        var blockedSpawners = lsp.getConfig().getStringList("features.blockedSpawnerItems");
+        if (!blockedSpawners.contains(item.getType().name())) return;
 
-        var spawnedEntity = meta.getSpawnedEntity();
-        if (spawnedEntity == null) return;
-        var name = spawnedEntity.getEntityType().name();
-
-        if (!hlp.getConfig().getStringList("features.blockedSpawners").contains(name)) return;
-
-        event.getPlayer().sendMessage(Notifs.makeNotif(NotifType.LOCKED, hlp.rt.fromConfig("feature.spawnerBlock.blocked")));
+        event.setCancelled(true);
+        event.getPlayer().sendMessage(Notifs.create(NotifType.LOCKED, lsp.rt.fromConfig("feature.spawnerBlocked")));
     }
 }

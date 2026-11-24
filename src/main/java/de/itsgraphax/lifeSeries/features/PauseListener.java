@@ -15,7 +15,7 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.jetbrains.annotations.Nullable;
 
-import static de.itsgraphax.lifeSeries.LifeSeries.hlp;
+import static de.itsgraphax.lifeSeries.LifeSeries.lsp;
 
 public final class PauseListener implements Listener {
     // boss bar
@@ -23,7 +23,7 @@ public final class PauseListener implements Listener {
 
     @EventHandler
     void onJoin(PlayerJoinEvent event) {
-        if (!hlp.data.isRunning()) event.getPlayer().showBossBar(bar);
+        if (!lsp.data.isRunning()) event.getPlayer().showBossBar(bar);
     }
 
     // blindness
@@ -45,7 +45,7 @@ public final class PauseListener implements Listener {
     private static @Nullable Player shouldntBlock(Entity entity) {
         if (!(entity instanceof Player player)) return null;
 
-        boolean running = hlp.data.isRunning();
+        boolean running = lsp.data.isRunning();
         boolean spectator = player.getGameMode() != GameMode.SPECTATOR;
         boolean perm = player.hasPermission("lifeseries.bypass.pause");
 
