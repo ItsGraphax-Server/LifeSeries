@@ -12,7 +12,7 @@ import static de.itsgraphax.lifeSeries.LifeSeries.lsp;
 public class AnvilEnchantListener implements Listener {
     @EventHandler
     void onAnvil(PrepareAnvilEvent event) {
-        if (!lsp.getConfig().getBoolean("rules.disableAnvilEnchants", true)) return;
+        if (!lsp.getConfig().getBoolean("features.disableAnvilEnchants", true)) return;
         var player = event.getView().getPlayer();
         if (player.hasPermission("lifeseries.bypass.anvilEnchants")) return;
 

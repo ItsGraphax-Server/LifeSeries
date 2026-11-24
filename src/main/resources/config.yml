@@ -23,16 +23,20 @@ features:
   mobEggDropChance: 0.05
   # Types of spawners that are blocked from use
   blockedSpawnerItems:
-    - CREEPER
-    - ENDERMAN
+    - CREEPER_SPAWN_EGG
+    - ENDERMAN_SPAWN_EGG
+  # Disable mobs spawned from spawners dropping spawn eggs
+  disableSpawnerEggs: true
+
   # The amount of seconds that can be spent underground before one can no longer berak ores
   miningLimitSeconds: 1200
+  # Disable enchanting items using enchanting books or merging item's enchantments
+  disableAnvilEnchants: true
 
 # Make the plugin apply certain rules by default
 rules:
   difficulty: HARD # Set the difficulty. Leave empty to ignore
   worldborder: 400.0 # Sets the worldborder radius. Leave empty to ignore
-  disableAnvilEnchants: true # Disable enchanting items using enchanting books or merging item's enchantments
 
 # Life Skins
 # The plugin has an option to put skins on players corresponding to the current amount of lives.
