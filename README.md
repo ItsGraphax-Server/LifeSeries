@@ -1,24 +1,14 @@
-<style>
-body {
-    image-rendering: pixelated;
-}
-
-.icon {
-    height: 50px;
-}
-</style>
-
 <div align="center">
-    <img src="https://github.com/ItsGraphax-Server/LifeSeries/blob/master/repo/assets/icon/logo.png?raw=true" class="icon" alt="Life Series Logo">
+    <img style = "image-rendering: pixelated; height: 50px;" src="https://github.com/ItsGraphax-Server/LifeSeries/blob/master/repo/assets/icon/logo.png?raw=true" class="icon" alt="Life Series Logo">
     <h1>ItsGraphax' Life Series</h1>
     <div style="display: inline">
-        <a href="https://github.com/ItsGraphax-Server/LifeSeries"><img src="https://raw.githubusercontent.com/ItsGraphax-Server/LifeSeries/refs/heads/master/repo/assets/icon/github.png" class="icon" alt="GitHub"></a>
+        <a style = "image-rendering: pixelated; height: 50px;" href="https://github.com/ItsGraphax-Server/LifeSeries"><img src="https://raw.githubusercontent.com/ItsGraphax-Server/LifeSeries/refs/heads/master/repo/assets/icon/github.png" class="icon" alt="GitHub"></a>
     </div>
 </div>
 
 My personal  plugin for making a Life Series SMP with all the features needed for a Life Series without twist! It is created with configurability in mind, so you can disable any feature you dislike and change almost every single detail I could think of!
 
-<img src="https://github.com/ItsGraphax-Server/LifeSeries/blob/master/repo/assets/header/features.png?raw=true" class="icon" alt="Features"><br>
+<img style = "image-rendering: pixelated; height: 50px;" src="https://github.com/ItsGraphax-Server/LifeSeries/blob/master/repo/assets/header/features.png?raw=true" class="icon" alt="Features"><br>
 
 This plugin aims to be as close as possible to the Life Series, while being highly configurable so (almost) all features are toggleable! There are also additional features designed for SMP's with a higher skill level, so people still have the tools you would see in a normal life series instead of being fully geared in 20 minutes.
 
