@@ -78,6 +78,7 @@ public class PlayerSkinSetter {
 
         var future = new CompletableFuture<ProfileProperty>();
         client.queue().submit(request)
+                // the reason im casting here is because intellij somehow forgets its a fucking JobReference and gives me big bad red text
                 .thenCompose(queueResponse -> (CompletableFuture<JobReference>) queueResponse.getJob().waitForCompletion(client))
                 .thenCompose(jobResponse -> jobResponse.getOrLoadSkin(client))
                 .thenAccept(skinInfo -> {

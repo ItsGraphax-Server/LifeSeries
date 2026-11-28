@@ -6,8 +6,6 @@ import de.itsgraphax.lifeSeries.commands.*;
 import de.itsgraphax.lifeSeries.features.*;
 import de.itsgraphax.lifeSeries.lives.LifeListener;
 import de.itsgraphax.lifeSeries.misc.ConfigReloader;
-import de.itsgraphax.lifeSeries.features.SessionManager;
-import de.itsgraphax.lifeSeries.features.RecipeUnlocker;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;

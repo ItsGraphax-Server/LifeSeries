@@ -3,7 +3,6 @@ package de.itsgraphax.lifeSeries.misc.text;
 public enum NotifType {
     COMMAND_SUCCESS("<✔>", "<green>"),
     COMMAND_ERROR("<✖>", "<red>"),
-    PAUSE_STATUS("[⌛]", "<yellow>"),
     LOCKED("(\uD83D)", "<red>"),
     MINING("(⛏)", "<yellow>");
 
