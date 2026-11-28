@@ -19,6 +19,8 @@ public final class EggDropListener implements Listener {
     void onEntityDeath(EntityDeathEvent event) {
         if (!(event.getEntity() instanceof Mob mob)) return;
 
+        if (mob.fromMobSpawner() && lsp.getConfig().getBoolean("disableSpawnerEggs")) return;
+
         Material egg = Bukkit.getItemFactory().getSpawnEgg(mob.getType());
 
         double dropChance = lsp.getConfig().getDouble("features.mobEggDropChance");

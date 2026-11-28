@@ -13,25 +13,36 @@ import org.bukkit.GameMode;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
+import java.util.Random;
+
 import static de.itsgraphax.lifeSeries.LifeSeries.lsp;
 
 @Command("setup")
-@Description("Sets up a player with the default amount of lives, in survival mode in a random location")
+@Description("Sets up players with the default amount of lives, in survival mode in a random location")
 @Permission("lifeseries.command.setup")
 public class SetupCommand {
+    private static final Random rand = new Random();
+
     @Executes()
-    void setup(CommandSender s, Player player) {
-        LifeAmountManager.setLives(player, lsp.getConfig().getInt("lives.default"));
+    void setup(CommandSender s, Player[] players) {
+        var result = true;
+        var rtp = lsp.getConfig().getBoolean("lives.rtp");
+        int defaultMin = lsp.getConfig().getInt("lives.default.min");
+        int defaultMax = lsp.getConfig().getInt("lives.default.max");
 
-        player.setGameMode(GameMode.SURVIVAL);
+        for (var player : players) {
+            LifeAmountManager.setLives(player, rand.nextInt(defaultMin, defaultMax + 1));
 
-        var wb = Bukkit.getServer().getRespawnWorld().getWorldBorder();
-        var result = RtpUtil.rtp(player, wb.getCenter(), Math.min((int) wb.getSize() / 2, 5000));
+            player.setGameMode(GameMode.SURVIVAL);
+
+            if (rtp) {
+                var wb = Bukkit.getServer().getRespawnWorld().getWorldBorder();
+                result = RtpUtil.rtp(player, wb.getCenter(), Math.min((int) wb.getSize() / 2, 5000)) && result;
+            }
+        }
 
         if (!result)
-            s.sendMessage(Notifs.create(NotifType.COMMAND_ERROR, lsp.rt.fromConfig("command.setup.rtpFailed",
-                    "PLAYER", player.getName())));
-        s.sendMessage(Notifs.create(NotifType.COMMAND_SUCCESS, lsp.rt.fromConfig("command.setup.done",
-                "PLAYER", player.getName())));
+            s.sendMessage(Notifs.create(NotifType.COMMAND_ERROR, lsp.rt.fromConfig("command.setup.rtpFailed")));
+        s.sendMessage(Notifs.create(NotifType.COMMAND_SUCCESS, lsp.rt.fromConfig("command.setup.done")));
     }
 }

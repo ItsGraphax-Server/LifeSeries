@@ -1,5 +1,9 @@
 lives:
-  default: 3
+  # The number is randomized between the min and max (both inclusive) value. To just use a static one set both to the same value.
+  default:
+    min: 3
+    max: 3
+
   colors:
     - "#404040" # Gray
     - "#FF5555" # Red
@@ -13,6 +17,7 @@ lives:
     # Other colors from the life series
     # - "#AA0000" # Dark Red
     # - "#FFAA00" # Orange / Dark Yellow
+  rtp: true
 
 death:
   keepInventory: true # Keep inventory will be always off if one dies with 1 life left (elimination)
@@ -61,8 +66,8 @@ strings:
       alreadyRunning: "The game is already running!"
       unpausing: "Unpausing the game"
     setup:
-      done: "Successfully setup {{PLAYER}}"
-      rtpFailed: "Failed to randomly teleport {{PLAYER}}! Try running the command again"
+      done: "Successfully setup the players!"
+      rtpFailed: "Failed to randomly teleport some of the players}! Try running the command again"
     lives:
       query: "{{PLAYER}} has {{LIVES}} lives"
       set: "{{PLAYER}} now has {{LIVES}} lives"

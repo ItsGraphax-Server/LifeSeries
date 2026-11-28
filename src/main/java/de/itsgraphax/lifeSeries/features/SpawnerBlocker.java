@@ -27,6 +27,6 @@ public final class SpawnerBlocker implements Listener {
         if (!blockedSpawners.contains(item.getType().name())) return;
 
         event.setCancelled(true);
-        event.getPlayer().sendMessage(Notifs.create(NotifType.LOCKED, lsp.rt.fromConfig("feature.spawnerBlocked")));
+        event.getPlayer().sendMessage(Notifs.create(NotifType.LOCKED, lsp.rt.fromConfig("features.spawnerBlocked")));
     }
 }
