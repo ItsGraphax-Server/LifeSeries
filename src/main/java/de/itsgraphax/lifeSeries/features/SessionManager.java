@@ -1,6 +1,5 @@
-package de.itsgraphax.lifeSeries.misc;
+package de.itsgraphax.lifeSeries.features;
 
-import de.itsgraphax.lifeSeries.features.UndergroundLimit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;

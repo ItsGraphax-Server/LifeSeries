@@ -9,14 +9,20 @@ repositories {
     maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://jitpack.io")
     maven("https://eldonexus.de/repository/maven-public/")
-    maven("https://repo.codemc.io/repository/maven-public/")
+    maven("https://repo.inventivetalent.org/repository/public/")
 }
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.3.build.+")
+
     implementation("de.itsgraphax:GrphxLib:-SNAPSHOT")
+
     compileOnly("net.strokkur.commands:annotations-paper:2.3.0")
+
     annotationProcessor("net.strokkur.commands:processor-paper:2.3.0")
+
+    implementation("org.mineskin:java-client:3.2.7")
+    implementation("org.mineskin:java-client-jsoup:3.2.7")
 }
 
 java {

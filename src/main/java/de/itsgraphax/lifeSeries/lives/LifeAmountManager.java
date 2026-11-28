@@ -90,7 +90,10 @@ public final class LifeAmountManager {
         var lives = getLives(player);
 
         player.setPlayerListOrder(lives > 0 ? lives : 99999);
-        setColor(player, getColor(lives));
+
+        var color = getColor(lives);
+        setColor(player, color);
+        PlayerSkinSetter.setSkin(player, String.format("%s/%s", player.getUniqueId(), color.asHexString()));
 
         if (lives == 0) player.setGameMode(GameMode.SPECTATOR);
 

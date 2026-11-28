@@ -38,9 +38,18 @@ features:
   # Disable enchanting items using enchanting books or merging item's enchantments
   disableAnvilEnchants: true
 
+  # Toggle custom recipes. False removes them, true adds them
+  recipes:
+    tnt0: false # 5 Gunpowder, 4 Sand (Normal minecraft)
+    tnt2: true # 2 Paper, 3 Gunpowder, 4 Sand
+    tnt4: false # 4 Paper, 1 Gunpowder, 4 Sand
+    cobweb: true # 5 String
+    spawner: false # 8 Iron Bars
+
 # Make the plugin apply certain rules by default
 rules:
   difficulty: HARD # Set the difficulty. Leave empty to ignore
+  locatorBarOff: true # Turn off the locator bar
   worldborder: 400.0 # Sets the worldborder radius. Leave empty to ignore
 
 # Life Skins
