@@ -1,9 +1,6 @@
 <div align="center">
 
-<img height="50" src="https://github.com/ItsGraphax-Server/LifeSeries/blob/master/repo/assets/header/logo.png?raw=true" class="icon" alt="Life Series Logo">
-
-<h1>ItsGraphax' Life Series</h1>
-<h3>Create your own Life Series the way you want it</h3>
+<h1><img height="150" src="https://github.com/ItsGraphax-Server/LifeSeries/blob/master/repo/assets/header/title.png?raw=true" alt="ItsGraphax' Life Series"></h1>
 
 <div>
 
