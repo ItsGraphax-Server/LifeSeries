@@ -12,17 +12,17 @@
 
 </div>
 
+<br>
+
 </div>
 
-<img height="25" src="https://raw.githubusercontent.com/ItsGraphax-Server/LifeSeries/refs/heads/master/repo/assets/icon/divider.png" alt="Divider">
+<div align="center"><img width="500" src="https://github.com/ItsGraphax-Server/LifeSeries/blob/master/repo/assets/header/divider.png?raw=true" class="icon" alt="Features"></div><br>
 
 My personal plugin for making a Life Series SMP with all the features needed for a Life Series without twist! It is
 created with configurability in mind, so you can disable any feature you dislike and change almost every single detail I
 could think of!
 
-<img height="25" src="https://raw.githubusercontent.com/ItsGraphax-Server/LifeSeries/refs/heads/master/repo/assets/icon/divider.png" alt="Divider">
-
-<h1><img height="50" src="https://github.com/ItsGraphax-Server/LifeSeries/blob/master/repo/assets/header/features.png?raw=true" class="icon" alt="Features"></h1><br>
+<div align="center"><img width="500" src="https://github.com/ItsGraphax-Server/LifeSeries/blob/master/repo/assets/header/divider.png?raw=true" class="icon" alt="Features"></div><br>
 
 This plugin aims to be as close as possible to the Life Series, while being highly configurable so (almost) all features
 are toggleable! There are also additional features designed for SMP's with a higher skill level, so people still have
