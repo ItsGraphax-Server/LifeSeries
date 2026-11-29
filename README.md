@@ -24,6 +24,8 @@ could think of!
 
 <div align="center"><img width="700" src="https://github.com/ItsGraphax-Server/LifeSeries/blob/master/repo/assets/header/divider.png?raw=true" class="icon" alt="Features"></div><br>
 
+<h1><img height="50" src="https://github.com/ItsGraphax-Server/LifeSeries/blob/master/repo/assets/header/features.png?raw=true" alt="Features"></h1>
+
 This plugin aims to be as close as possible to the Life Series, while being highly configurable so (almost) all features
 are toggleable! There are also additional features designed for SMP's with a higher skill level, so people still have
 the tools you would see in a normal life series instead of being fully geared in 20 minutes.
