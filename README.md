@@ -16,13 +16,13 @@
 
 </div>
 
-<div align="center"><img width="700" src="https://github.com/ItsGraphax-Server/LifeSeries/blob/master/repo/assets/header/divider.png?raw=true" class="icon" alt="Features"></div><br>
+<div align="center"><img width="800" src="https://github.com/ItsGraphax-Server/LifeSeries/blob/master/repo/assets/header/divider.png?raw=true" class="icon" alt="Features"></div><br>
 
 My personal plugin for making a Life Series SMP with all the features needed for a Life Series without twist! It is
 created with configurability in mind, so you can disable any feature you dislike and change almost every single detail I
 could think of!
 
-<div align="center"><img width="700" src="https://github.com/ItsGraphax-Server/LifeSeries/blob/master/repo/assets/header/divider.png?raw=true" class="icon" alt="Features"></div><br>
+<div align="center"><img width="800" src="https://github.com/ItsGraphax-Server/LifeSeries/blob/master/repo/assets/header/divider.png?raw=true" class="icon" alt="Features"></div><br>
 
 <h1><img height="50" src="https://github.com/ItsGraphax-Server/LifeSeries/blob/master/repo/assets/header/features.png?raw=true" alt="Features"></h1>
 
