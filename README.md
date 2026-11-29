@@ -22,7 +22,7 @@ could think of!
 
 <img height="25" src="https://raw.githubusercontent.com/ItsGraphax-Server/LifeSeries/refs/heads/master/repo/assets/icon/divider.png" alt="Divider">
 
-<img height="50" src="https://github.com/ItsGraphax-Server/LifeSeries/blob/master/repo/assets/header/features.png?raw=true" class="icon" alt="Features"><br>
+<h1><img height="50" src="https://github.com/ItsGraphax-Server/LifeSeries/blob/master/repo/assets/header/features.png?raw=true" class="icon" alt="Features"></h1><br>
 
 This plugin aims to be as close as possible to the Life Series, while being highly configurable so (almost) all features
 are toggleable! There are also additional features designed for SMP's with a higher skill level, so people still have

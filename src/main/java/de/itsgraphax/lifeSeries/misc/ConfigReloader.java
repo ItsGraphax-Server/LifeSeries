@@ -12,6 +12,7 @@ import java.util.List;
 import static de.itsgraphax.lifeSeries.LifeSeries.lsp;
 
 public final class ConfigReloader {
+    public static final NamespacedKey ETABLE_RECIPE = NamespacedKey.minecraft("enchanting_table");
     public static final NamespacedKey TNT0_RECIPE = NamespacedKey.minecraft("tnt");
     public static final NamespacedKey TNT2_RECIPE = new NamespacedKey(lsp, "tnt2");
     public static final NamespacedKey TNT4_RECIPE = new NamespacedKey(lsp, "tnt4");
@@ -49,6 +50,21 @@ public final class ConfigReloader {
 
 
     private static void recipes() {
+        if (lsp.getConfig().getBoolean("features.recipes.enchantingTable")) {
+            var recipe = new ShapedRecipe(ETABLE_RECIPE, ItemStack.of(Material.ENCHANTING_TABLE));
+            recipe.shape(
+                    " b ",
+                    "dod",
+                    "ooo"
+            );
+            recipe.setIngredient('b', Material.BOOK);
+            recipe.setIngredient('d', Material.DIAMOND);
+            recipe.setIngredient('o', Material.OBSIDIAN);
+
+            if (!Bukkit.hasRecipe(ETABLE_RECIPE)) Bukkit.addRecipe(recipe);
+        }
+        else if (Bukkit.hasRecipe(ETABLE_RECIPE)) Bukkit.removeRecipe(ETABLE_RECIPE);
+
         if (lsp.getConfig().getBoolean("features.recipes.tnt0")) {
             var recipe = new ShapedRecipe(TNT0_RECIPE, ItemStack.of(Material.TNT));
             recipe.shape(
@@ -129,6 +145,7 @@ public final class ConfigReloader {
     }
 
     public static void updatePlayer(Player player) {
+        updatePlayerRecipe(player, ETABLE_RECIPE);
         updatePlayerRecipe(player, TNT0_RECIPE);
         updatePlayerRecipe(player, TNT2_RECIPE);
         updatePlayerRecipe(player, TNT4_RECIPE);

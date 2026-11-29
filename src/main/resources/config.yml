@@ -40,7 +40,8 @@ features:
 
   # Toggle custom recipes. False removes them, true adds them
   recipes:
-    tnt0: false # 5 Gunpowder, 4 Sand (Normal minecraft)
+    enchantingTable: false # 4 Obsidian, 2 Diamonds, 1 Book (Normal Minecraft)
+    tnt0: false # 5 Gunpowder, 4 Sand (Normal Minecraft)
     tnt2: true # 2 Paper, 3 Gunpowder, 4 Sand
     tnt4: false # 4 Paper, 1 Gunpowder, 4 Sand
     cobweb: true # 5 String

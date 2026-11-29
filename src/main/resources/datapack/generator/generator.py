@@ -10,7 +10,7 @@ CONFIG = {
             "ore_copper.*": 1 / 6,
             "ore_iron.*": 1 / 3.3,
             "ore_gold.*": 1 / 6,
-            "ore_diamond.*": 1 / 2.5,
+            "ore_diamond.*": 1 / 2.3,
             "ore_ancient_debris.*": 1 / 3,
             "ore_lapis.*": 1 / 5,
             "ore_quartz.*": 1 / 5,
@@ -18,7 +18,7 @@ CONFIG = {
         },
     },
     "disabled_structures": {
-        "targets": ["villages", "trial_chambers", "nether_complexes"]
+        "targets": ["villages", "trial_chambers"]
     },
     "misc": {"ore_veins_enabled": False},
 }
