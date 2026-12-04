@@ -35,7 +35,7 @@ public class UndergroundLimit implements Listener {
             Material.DEEPSLATE_REDSTONE_ORE
     );
 
-    public static int setUndergroundSeconds(Player player) {
+    public static int getUndergroundSeconds(Player player) {
         var result = player.getPersistentDataContainer()
                 .get(UNDERGROUND_SECONDS, PersistentDataType.INTEGER);
         if (result == null) result = 0; // i am aware of getOrDefault but this is more :sparkles:***beautiful***:sparkles:
@@ -49,13 +49,15 @@ public class UndergroundLimit implements Listener {
 
 
     public static void tick20() {
+        if (!lsp.data.isRunning()) return;
+
         for (var pI : Bukkit.getOnlinePlayers()) {
             if (pI.getLocation().getY() > 40) continue;
 
-            int undergroundSeconds = setUndergroundSeconds(pI);
+            int undergroundSeconds = getUndergroundSeconds(pI);
             setUndergroundSeconds(pI, undergroundSeconds + 1);
 
-            if (undergroundSeconds > lsp.getConfig().getInt("features.miningLimitSeconds", 1200)) pI.sendMessage(Notifs.create(NotifType.MINING, lsp.rt.fromConfig("features.miningLimitReached")));
+            if (undergroundSeconds == lsp.getConfig().getInt("features.miningLimitSeconds", 1200)) pI.sendMessage(Notifs.create(NotifType.MINING, lsp.rt.fromConfig("features.miningLimitReached")));
         }
     }
 
@@ -66,7 +68,7 @@ public class UndergroundLimit implements Listener {
         var player = event.getPlayer();
         if (player.hasPermission("lifeseries.bypass.mining")) return;
 
-        if (setUndergroundSeconds(player) > lsp.getConfig().getInt("features.miningLimitSeconds", 1200)) return;
+        if (getUndergroundSeconds(player) < lsp.getConfig().getInt("features.miningLimitSeconds", 1200)) return;
 
         event.setCancelled(true);
         player.sendMessage(Notifs.create(NotifType.MINING, lsp.rt.fromConfig("features.miningLimitTriggered")));

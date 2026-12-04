@@ -1,20 +1,21 @@
 import json, os, re
 
 # region CONFIG
+
 CONFIG = {
     "root": ".",
     "defaults": {"data": f"{os.environ['HOME']}/dev/minecraft/defaults/data"},
     "ores": {
         "targets": {
-            "ore_coal.*": 1 / 3,
-            "ore_copper.*": 1 / 6,
-            "ore_iron.*": 1 / 3.3,
-            "ore_gold.*": 1 / 6,
-            "ore_diamond.*": 1 / 2.3,
-            "ore_ancient_debris.*": 1 / 3,
-            "ore_lapis.*": 1 / 5,
-            "ore_quartz.*": 1 / 5,
-            "ore_redstone.*": 1 / 8,
+            "ore_coal.*": 5 / 10,
+            "ore_copper.*": 2 / 10,
+            "ore_iron.*": 4 / 10,
+            "ore_gold.*": 3.5 / 10,
+            "ore_diamond.*": 4.75 / 10,
+            "ore_ancient_debris.*": 5 / 10,
+            "ore_lapis.*": 3 / 10,
+            "ore_quartz.*": 2 / 10,
+            "ore_redstone.*": 2 / 10,
         },
     },
     "disabled_structures": {
@@ -22,6 +23,7 @@ CONFIG = {
     },
     "misc": {"ore_veins_enabled": False},
 }
+
 # endregion
 
 
