@@ -3,7 +3,6 @@ package de.itsgraphax.lifeSeries.features;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
-import org.bukkit.GameMode;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -46,10 +45,9 @@ public final class PauseListener implements Listener {
         if (!(entity instanceof Player player)) return null;
 
         boolean running = lsp.data.isRunning();
-        boolean spectator = player.getGameMode() != GameMode.SPECTATOR;
         boolean perm = player.hasPermission("lifeseries.bypass.pause");
 
-        return (running && spectator) || perm ? null : player;
+        return running || perm ? null : player;
     }
 
 
